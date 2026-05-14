@@ -1,0 +1,66 @@
+﻿
+@page "/"
+@using EventEase.Components
+@using EventEase.Models
+
+<h1>Browse Events</h1>
+
+<div class="d-flex flex-wrap">
+    @if (Events == null || Events.Count == 0)
+    {
+        <p>No events available.</p>
+    }
+    else
+    {
+        <Virtualize ItemsProvider="LoadEvents" Context="ev">
+            <ItemContent Context="ev">
+                <div @key="ev.Id" class="p-2">
+                    <EventCard Event="ev" />
+                </div>
+            </ItemContent>
+        </Virtualize>
+    }
+</div>
+
+@code {
+    private List<Event> Events = new()
+    {
+        new Event
+        {
+            Id = 1,
+            Name = "Tech Conference",
+            Date = new DateTime(2026, 6, 15),
+            Location = "New York",
+            Description = "A conference about emerging technologies."
+        },
+        new Event
+        {
+            Id = 2,
+            Name = "Wedding Expo",
+            Date = new DateTime(2026, 7, 10),
+            Location = "Los Angeles",
+            Description = "Everything you need for wedding planning."
+        },
+        new Event
+        {
+            Id = 3,
+            Name = "Music Festival",
+            Date = new DateTime(2026, 8, 5),
+            Location = "Miami",
+            Description = "A weekend of live music and fun."
+        }
+    };
+
+    private async ValueTask<ItemsProviderResult<Event>> LoadEvents(ItemsProviderRequest request)
+    {
+        // For now, return the in-memory list. Using Virtualize requires paging support, so we slice the list.
+        var total = Events.Count;
+
+        var start = request.StartIndex;
+        var count = Math.Min(request.Count, Math.Max(0, total - start));
+
+        var page = Events.Skip(start).Take(count).ToList();
+
+        return new ItemsProviderResult<Event>(page, total);
+    }
+}

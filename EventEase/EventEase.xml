@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EventEase</name>
+    </assembly>
+    <members>
+        <member name="T:EventEase.Models.Event">
+            <summary>
+            Represents an event that users can browse and register for.
+            </summary>
+        </member>
+        <member name="P:EventEase.Models.Event.Id">
+            <summary>
+            Unique identifier for the event.
+            </summary>
+        </member>
+        <member name="P:EventEase.Models.Event.Name">
+            <summary>
+            The display name of the event.
+            </summary>
+        </member>
+        <member name="P:EventEase.Models.Event.Date">
+            <summary>
+            The scheduled date and time for the event.
+            </summary>
+        </member>
+        <member name="P:EventEase.Models.Event.Location">
+            <summary>
+            Where the event will take place.
+            </summary>
+        </member>
+        <member name="P:EventEase.Models.Event.Description">
+            <summary>
+            A short description of the event.
+            </summary>
+        </member>
+        <member name="P:EventEase.Models.RegistrationModel.Name">
+            <summary>
+            Name of the person registering for an event.
+            </summary>
+        </member>
+        <member name="P:EventEase.Models.RegistrationModel.Email">
+            <summary>
+            Email address of the person registering. Used as a unique attendance key in the demo.
+            </summary>
+        </member>
+        <member name="T:EventEase.Services.AttendanceService">
+            <summary>
+            Tracks attendance per event in-memory. Thread-safe for demo purposes only.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.AttendanceService.MarkAttendance(System.Int32,System.String)">
+            <summary>
+            Mark attendance for the specified event using the provided email as the attendee identifier.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.AttendanceService.GetAttendanceForEvent(System.Int32)">
+            <summary>
+            Returns a read-only snapshot of attendance for the given event.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.AttendanceService.GetCount(System.Int32)">
+            <summary>
+            Returns the number of unique attendees recorded for the event.
+            </summary>
+        </member>
+        <member name="T:EventEase.Services.LocalStorageHelper">
+            <summary>
+            Simple wrapper for browser localStorage via JSInterop. Swallows JS exceptions for resiliency in demo.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.LocalStorageHelper.SetItemAsync(System.String,System.String)">
+            <summary>
+            Store a string value in localStorage under the given key.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.LocalStorageHelper.GetItemAsync(System.String)">
+            <summary>
+            Retrieve a string value from localStorage. Returns null when not found or when JS interop fails.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.LocalStorageHelper.RemoveItemAsync(System.String)">
+            <summary>
+            Remove an item from localStorage.
+            </summary>
+        </member>
+        <member name="T:EventEase.Services.SessionService">
+            <summary>
+            Simple in-memory session store for demo purposes. Not suitable for production.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.SessionService.CreateSession(System.String)">
+            <summary>
+            Create a session token for a username.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.SessionService.TryGetUsername(System.String,System.String@)">
+            <summary>
+            Try to get the username associated with a session token.
+            </summary>
+        </member>
+        <member name="M:EventEase.Services.SessionService.RemoveSession(System.String)">
+            <summary>
+            Remove an existing session token.
+            </summary>
+        </member>
+        <member name="P:EventEase.Pages.Register.Id">
+            <summary>
+            Route parameter: the event id for which the user is registering.
+            </summary>
+        </member>
+        <member name="F:EventEase.Pages.Register.registration">
+            <summary>
+            The registration form model validated by DataAnnotations.
+            </summary>
+        </member>
+        <member name="F:EventEase.Pages.Register.registered">
+            <summary>
+            Local UI flag to indicate successful registration submission.
+            </summary>
+        </member>
+        <member name="M:EventEase.Pages.Register.OnInitializedAsync">
+            <summary>
+            On initialization, attempt to pre-fill form data from a stored session token.
+            Note: In production, prefer proper authenticated user data.
+            </summary>
+        </member>
+        <member name="M:EventEase.Pages.Register.HandleSubmit">
+            <summary>
+            Handles a valid form submission. Marks attendance and creates a demo session token.
+            </summary>
+        </member>
+    </members>
+</doc>

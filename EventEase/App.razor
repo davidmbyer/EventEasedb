@@ -1,0 +1,20 @@
+﻿
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(MainLayout)">
+            @inject NavigationManager Nav
+
+            <div class="p-3">
+                <h3>Page not found</h3>
+                <p>We couldn't find <strong>@Nav.Uri</strong>.</p>
+                <p>
+                    <a class="btn btn-link" href="/">Return to home</a>
+                </p>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>
+

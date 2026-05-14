@@ -1,0 +1,7 @@
+@page "/events/{*catchall}"
+@inject NavigationManager Navigation
+
+<h2>Invalid Event Path</h2>
+
+<p>The path <strong>@Navigation.Uri</strong> is not a valid event URL.</p>
+<p>Please check the link or return to the <a href="/">event list</a>.</p>

@@ -1,0 +1,41 @@
+﻿@using EventEase.Models
+@inject NavigationManager Navigation
+
+@* EventCard component
+   Displays a summary of an Event and allows navigation to details when the event is valid. *@
+
+<div class="event-card">
+    <h3>@(Event?.Name ?? "Untitled Event")</h3>
+    <p><strong>Date:</strong> @(Event != null && Event.Date != default ? Event.Date.ToString("MMMM dd, yyyy") : "TBD")</p>
+    <p><strong>Location:</strong> @(string.IsNullOrWhiteSpace(Event?.Location) ? "TBD" : Event!.Location)</p>
+
+    <button class="btn btn-primary" @onclick="GoToDetails" disabled="@(!IsValidEvent)">
+        View Details
+    </button>
+
+    @if (!IsValidEvent)
+    {
+        <div class="text-muted small">Event data is invalid or incomplete.</div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public Event? Event { get; set; }
+
+    private bool IsValidEvent => Event != null
+        && Event.Id > 0
+        && !string.IsNullOrWhiteSpace(Event.Name)
+        && Event.Date != default
+        && !string.IsNullOrWhiteSpace(Event.Location);
+
+    // Navigate to the details page for the event. Guarded for invalid data.
+    private void GoToDetails()
+    {
+        if (Event == null || Event.Id <= 0)
+            return;
+
+        Navigation.NavigateTo($"/events/{Event.Id}");
+    }
+}
+

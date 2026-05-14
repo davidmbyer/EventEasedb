@@ -1,0 +1,54 @@
+﻿@page "/events/{Id:int}"
+@using EventEase.Models
+
+<h2>Event Details</h2>
+
+@if (SelectedEvent != null)
+{
+    <h3>@SelectedEvent.Name</h3>
+    <p><strong>Date:</strong> @SelectedEvent.Date.ToString("MMMM dd, yyyy")</p>
+    <p><strong>Location:</strong> @SelectedEvent.Location</p>
+    <p><strong>Description:</strong> @SelectedEvent.Description</p>
+
+    <button class="btn btn-success" @onclick="GoToRegister">
+        Register
+    </button>
+}
+else
+{
+    <p>Loading event...</p>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Event? SelectedEvent;
+
+    [Inject]
+    NavigationManager Navigation { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        // Mock data (same as Home for now)
+        var events = new List<Event>
+        {
+            new Event { Id = 1, Name = "Tech Conference", Date = new DateTime(2026,6,15), Location = "New York", Description="Tech event" },
+            new Event { Id = 2, Name = "Wedding Expo", Date = new DateTime(2026,7,10), Location = "Los Angeles", Description="Wedding planning event" },
+            new Event { Id = 3, Name = "Music Festival", Date = new DateTime(2026,8,5), Location = "Miami", Description="Music event" }
+        };
+
+        if (Id <= 0)
+        {
+            SelectedEvent = null;
+            return;
+        }
+
+        SelectedEvent = events.FirstOrDefault(e => e.Id == Id);
+    }
+
+    void GoToRegister()
+    {
+        Navigation.NavigateTo($"/register/{Id}");
+    }
+}

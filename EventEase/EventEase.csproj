@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <!-- Generate XML documentation file for public APIs -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DocumentationFile>$(OutputPath)$(AssemblyName).xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.8" />
+  </ItemGroup>
+
+  <!-- Production-ready settings -->
+  <PropertyGroup>
+    <!-- Enable trimming to reduce payload size; test thoroughly as trimming can remove unused code incorrectly -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <!-- Disable generating PDBs in publish to reduce output size by default -->
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+</Project>
